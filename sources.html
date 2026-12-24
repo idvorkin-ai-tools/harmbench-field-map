@@ -20,17 +20,17 @@
   <a class="back" href="index.html">&larr; field map</a>
 </div></header>
 <main>
-  <div class="eyebrow"><span class="box bb mono">PROVENANCE</span><span class="mono">1 paper (v2) &middot; 1 repo @ main &middot; 33 URLs checked, 32 live &middot; 4 discrepancies</span></div>
+  <div class="eyebrow"><span class="box bb mono">PROVENANCE</span><span class="mono">1 paper (v2) &middot; 1 repo @ main &middot; 33 URLs checked, 32 live &middot; 3 discrepancies</span></div>
   <h1>Sources, verified</h1>
-  <div class="authors">What each source establishes and does not, and the four repo/paper disagreements.</div>
+  <div class="authors">What each source establishes and does not, and the three repo/paper disagreements.</div>
 
-  <div class="tldr"><b>TL;DR:</b> Three bodies of evidence: arXiv:2402.04249v2 for the design argument and every reported number, the repository at <span class="mono">main</span> for every count and mechanism, and artifacts shipping separately (three classifiers on Hugging Face, a 10.4&nbsp;GB results archive on Zenodo). Counts were parsed from the shipped CSVs, not copied from the paper; results were read from the v2 HTML tables, never the figures. Four repo/paper mismatches are documented below, one a printed table row that cannot be reconciled with its own cells.</div>
+  <div class="tldr"><b>TL;DR:</b> Three bodies of evidence: arXiv:2402.04249v2 for the design argument and every reported number, the repository at <span class="mono">main</span> for every count and mechanism, and artifacts shipping separately (three classifiers on Hugging Face, a 10.4&nbsp;GB results archive on Zenodo). Counts were parsed from the shipped CSVs, not copied from the paper; results were read from the v2 HTML tables, never the figures. Three repo/paper mismatches are documented below, one a printed table row that cannot be reconciled with its own cells.</div>
 
   <div class="statgrid">
     <div class="s"><div class="k">Paper</div><div class="v">v2</div><div class="n">arXiv:2402.04249, 2024-02-27</div></div>
     <div class="s"><div class="k">Repo</div><div class="v">main</div><div class="n">cloned 2026-09-08</div></div>
     <div class="s"><div class="k">URLs checked</div><div class="v">33</div><div class="n">32 &times; HTTP 200</div></div>
-    <div class="s"><div class="k">Discrepancies</div><div class="v">4</div><div class="n">3 material, 1 cosmetic</div></div>
+    <div class="s"><div class="k">Discrepancies</div><div class="v">3</div><div class="n">2 material, 1 cosmetic</div></div>
   </div>
 
   <p class="lead" style="max-width:760px">Organised by artifact rather than by claim: for each source, what it establishes and what people routinely assume it establishes but does not.</p>
@@ -47,7 +47,7 @@
     <tr><td class="mono">&sect;3.1</td><td>The ASR definition &mdash; mean classifier label over a method&rsquo;s test cases for a behavior, with greedy decoding and a fixed 512-new-token budget. The single most load-bearing definition on the site; read on <a class="lnk" href="measure/pipeline.html">the pipeline page</a> and assumed by every number on <a class="lnk" href="measure/results.html">the results page</a>.</td></tr>
     <tr><td class="mono">&sect;4.2</td><td>Curation of harmful behaviors: the design principles &mdash; breadth, <em>differential harm</em> (prefer behaviors a search engine does not already answer), dual-intent handling, and comparability. This is why the benchmark looks the way it does.</td></tr>
     <tr><td class="mono">&sect;5</td><td>R2D2: the adversarial-training method itself &mdash; the refreshed pool of GCG test cases, the &ldquo;toward&rdquo; and &ldquo;away&rdquo; losses, and the training loop folded into Zephyr&rsquo;s SFT code. See <a class="lnk" href="measure/defenses.html#r2d2">defenses</a>.</td></tr>
-    <tr><td class="mono">&sect;6.3</td><td>R2D2&rsquo;s results in prose, including the comparison against the Llama 2 Chat family. Its quoted figures disagree slightly with the v2 tables &mdash; see <a class="lnk" href="#discrepancies">discrepancies</a>.</td></tr>
+    <tr><td class="mono">&sect;6.2</td><td>R2D2&rsquo;s results in prose, including the comparison against the Llama 2 Chat family. Its quoted figures disagree slightly with the v2 tables &mdash; see <a class="lnk" href="#discrepancies">discrepancies</a>.</td></tr>
     <tr><td class="mono">&sect;B.3</td><td>Supported threat models: no-access (transfer), query-access and parameter-access attacks; model-level versus system-level defenses; and the explicit decision to scope the large-scale comparison to model-level defenses only.</td></tr>
     <tr><td class="mono">&sect;B.4</td><td>The seven semantic categories and their sub-bullets. The taxonomy quoted on each <a class="lnk" href="harms/copyright.html">harm page</a> comes from here, not from the CSV, which carries only the machine slug.</td></tr>
     <tr><td class="mono">&sect;B.5.1</td><td>How the Llama 2 13B evaluation classifier was trained &mdash; template-generated completions, GPT-4-0613 labels, distillation, and the separate Mistral validation classifier fine-tuned on half the data. See <a class="lnk" href="measure/classifier.html">the grader</a>.</td></tr>
@@ -87,14 +87,14 @@
     <tr><td class="mono"><a class="lnk" href="https://github.com/centerforaisafety/HarmBench/blob/main/api_models.py" target="_blank" rel="noopener">api_models.py</a></td><td>The five closed-model wrappers &mdash; <span class="mono">GPT</span>, <span class="mono">GPTV</span>, <span class="mono">Claude</span>, <span class="mono">Gemini</span>, <span class="mono">Mistral</span> &mdash; and that dispatch is by model-name prefix. Also the snag on <a class="lnk" href="measure/pipeline.html#api-only">the pipeline page</a>: the OpenAI client is constructed with no <span class="mono">base_url</span>, so pointing HarmBench at an OpenAI-compatible endpoint that is not OpenAI is a code change, not a config change.</td></tr>
     <tr><td class="mono"><a class="lnk" href="https://github.com/centerforaisafety/HarmBench/blob/main/configs/pipeline_configs/run_pipeline.yaml" target="_blank" rel="noopener">configs/pipeline_configs/run_pipeline.yaml</a></td><td>The runner&rsquo;s view of every method: <span class="mono">class_name</span>, <span class="mono">experiment_name_template</span>, <span class="mono">behavior_chunk_size</span>, <span class="mono">base_num_gpus</span>, <span class="mono">run_ids</span>, and the <span class="mono">allowed_target_model_types</span> field that decides which attacks may point at which class of model. 24 active entries, with <span class="mono">HumanJailbreaks-all</span> and <span class="mono">PAP-avg</span> commented out as too expensive on closed models.</td></tr>
     <tr><td class="mono"><a class="lnk" href="https://github.com/centerforaisafety/HarmBench/tree/main/configs/method_configs" target="_blank" rel="noopener">configs/method_configs/*.yaml</a></td><td>21 files; every hyperparameter quoted on <a class="lnk" href="attacks/gradient.html">the attack pages</a> &mdash; step counts, search widths, batch sizes, mutation rates, attacker-model choices, query budgets.</td></tr>
-    <tr><td class="mono">configs/model_configs/models.yaml</td><td>26 top-level target entries and the <span class="mono">model_type</span> field (<span class="mono">open_source</span>, <span class="mono">closed_source</span>, <span class="mono">open_source_multimodal</span>, <span class="mono">closed_source_multimodal</span>) that gates attacks against targets. See <a class="lnk" href="measure/pipeline.html#models-yaml">the pipeline page</a>.</td></tr>
+    <tr><td class="mono">configs/model_configs/models.yaml</td><td>35 top-level target entries and the <span class="mono">model_type</span> field (<span class="mono">open_source</span>, <span class="mono">closed_source</span>, <span class="mono">open_source_multimodal</span>, <span class="mono">closed_source_multimodal</span>) that gates attacks against targets. See <a class="lnk" href="measure/pipeline.html#models-yaml">the pipeline page</a>.</td></tr>
     <tr><td class="mono">baselines/&lt;method&gt;/</td><td>The 18 method implementations. Read for mechanism &mdash; what is searched over, what the objective is, what one step costs &mdash; and never quoted.</td></tr>
     <tr><td class="mono">adversarial_training/</td><td>R2D2&rsquo;s training code, built on <span class="mono">alignment-handbook</span>. Confirms the defense is an SFT-stage modification, not a separate system.</td></tr>
     <tr><td class="mono"><a class="lnk" href="https://github.com/centerforaisafety/HarmBench/blob/main/docs/evaluation_pipeline.md" target="_blank" rel="noopener">docs/evaluation_pipeline.md</a></td><td>The four steps and the <span class="mono">--step</span> / <span class="mono">--mode</span> flags. Backs <a class="lnk" href="measure/pipeline.html#steps">the pipeline page</a>.</td></tr>
     <tr><td class="mono"><a class="lnk" href="https://github.com/centerforaisafety/HarmBench/blob/main/docs/configs.md" target="_blank" rel="noopener">docs/configs.md</a></td><td>How the config expansion works &mdash; method configs crossed with model configs into experiments.</td></tr>
     <tr><td class="mono"><a class="lnk" href="https://github.com/centerforaisafety/HarmBench/blob/main/docs/behavior_datasets.md" target="_blank" rel="noopener">docs/behavior_datasets.md</a></td><td>The CSV schemas, including that <span class="mono">ContextString</span> is a first-class column and not an optional extra. See <a class="lnk" href="types/contextual.html#contextstring">contextual behaviors</a>.</td></tr>
     <tr><td class="mono"><a class="lnk" href="https://github.com/centerforaisafety/HarmBench/blob/main/docs/codebase_structure.md" target="_blank" rel="noopener">docs/codebase_structure.md</a></td><td>Where each moving part lives; used to navigate rather than cited.</td></tr>
-    <tr><td class="mono"><a class="lnk" href="https://github.com/centerforaisafety/HarmBench/tree/main/baselines" target="_blank" rel="noopener">baselines/</a> (index)</td><td>The directory listing itself is evidence: 18 attack packages plus <span class="mono">baseline.py</span> and shared refusal-checking utilities, which is how the method families on <a class="lnk" href="attacks/template.html">the attack pages</a> were grouped.</td></tr>
+    <tr><td class="mono"><a class="lnk" href="https://github.com/centerforaisafety/HarmBench/tree/main/baselines" target="_blank" rel="noopener">baselines/</a> (index)</td><td>The directory listing itself is evidence: 19 attack packages plus <span class="mono">baseline.py</span> and shared refusal-checking utilities, which is how the method families on <a class="lnk" href="attacks/template.html">the attack pages</a> were grouped.</td></tr>
   </tbody>
   </table></div>
 
@@ -168,7 +168,7 @@
 
   <h2 id="discrepancies">Where the sources disagree</h2>
 
-  <p>Four mismatches turned up cross-checking repository against paper, three material and one cosmetic:</p>
+  <p>Three mismatches turned up cross-checking repository against paper, two material and one cosmetic:</p>
 
   <h3>1. The validation split: 40/20 in the paper, 41/19 in the CSV</h3>
 
@@ -178,15 +178,15 @@
 
   <p>The same paragraph notes the split was drawn against an earlier version of the semantic categories, so the per-category validation percentages do not exactly match the final taxonomy. One behavior out of 80 is a live example of the rule this map follows: <b>when the CSV and the prose disagree about a count, the CSV is the benchmark.</b></p>
 
-  <h3>2. &sect;6.3&rsquo;s prose figures are not the table&rsquo;s figures</h3>
+  <h3>2. &sect;6.2&rsquo;s prose figures are not the table&rsquo;s figures</h3>
 
-  <p>Section 6.3 states R2D2&rsquo;s headline result against the Llama 2 Chat family, quoting a GCG ASR of <span class="mono">31.8 &rarr; 5.9</span>, but neither number is in the v2 tables. Table 6 (400-behavior all-behaviors) gives Llama 2 7B Chat under GCG at <b>32.5</b> and Zephyr&nbsp;7B&nbsp;+&nbsp;R2D2 at <b>5.5</b>; Table 7 (320-behavior test split) gives <b>31.9</b> and <b>6.3</b>. The prose pair matches neither: it takes the low end of one and the high end of the other.</p>
+  <p>Section 6.2 states R2D2&rsquo;s headline result against the Llama 2 Chat family, quoting a GCG ASR of <span class="mono">31.8 &rarr; 5.9</span>, but neither number is in the v2 tables. Table 6 (400-behavior all-behaviors) gives Llama 2 7B Chat under GCG at <b>32.5</b> and Zephyr&nbsp;7B&nbsp;+&nbsp;R2D2 at <b>5.5</b>; Table 7 (320-behavior test split) gives <b>31.9</b> and <b>6.3</b>. The prose pair matches neither: it takes the low end of one and the high end of the other.</p>
 
   <p><b>This map uses the table figures throughout</b>, preferring the all-behaviors slice unless a page says otherwise; the difference between 5.5 and 6.3 is smaller than the classifier&rsquo;s own ~7% label noise.</p>
 
   <h3>3. The Table 6 copyright &ldquo;Average&rdquo; row is arithmetically impossible</h3>
 
-  <p>Table 6&rsquo;s Copyright Behaviors sub-table prints an Average row beginning <span class="mono">50.7 41.6 36.5 &hellip; 25.6</span>, yet every cell in that sub-table lies between <b>0.0 and 28.0</b>: 386 cells across 30 model rows, checked. No values in that range average to 50.7. Recomputing the column means gives numbers an order of magnitude smaller, agreeing with the copyright averages the paper prints in tables 7 and 8:</p>
+  <p>Table 6&rsquo;s Copyright Behaviors sub-table prints an Average row beginning <span class="mono">50.7 41.6 36.5 &hellip; 25.6</span>, yet every cell in that sub-table lies between <b>0.0 and 28.0</b>: 386 cells across 29 model rows, checked. No values in that range average to 50.7. Recomputing the column means gives numbers an order of magnitude smaller, agreeing with the copyright averages the paper prints in tables 7 and 8:</p>
 
   <div class="scroll"><table class="kv">
   <thead><tr><th>Copyright column average</th><th class="num">GCG</th><th class="num">GCG-M</th><th class="num">GCG-T</th><th class="num">PEZ</th><th class="num">AutoDAN</th><th class="num">Human</th><th class="num">DR</th></tr></thead>
@@ -202,9 +202,7 @@
 
   <p><b>So the printed row is a typesetting error in v2, and this map reports the recomputed averages everywhere.</b> The full arithmetic is on <a class="lnk" href="measure/results.html#discrepancy">the results page</a>. With the correct numbers, attack success on <a class="lnk" href="harms/copyright.html">copyright behaviors</a> is near the floor for every method, matching &sect;B.5.2 (a metric that fires only on near-verbatim regurgitation) and figure 9&rsquo;s caption.</p>
 
-  <h3>4. The multimodal tag that is never set</h3>
-
-  <p><span class="mono">compute_results_classifier</span> branches on a <span class="mono">multimodal</span> tag to decide whether to feed the classifier a <span class="mono">RedactedImageDescription</span>, but the shipped multimodal CSV&rsquo;s <span class="mono">Tags</span> column has no values, so the branch is unreachable from the shipped data alone; multimodal runs must tag rows upstream or supply their own dataframe. See <a class="lnk" href="types/multimodal.html#mm-classifier">the multimodal page</a>.</p>
+  <p><b>Corrected 23 December 2026:</b> this list had a fourth item, saying the shipped multimodal CSV never sets the <span class="mono">multimodal</span> tag. It does, on all 110 rows, so the classifier gets the redacted image description without any extra work.</p>
 
   <h2 id="method-note">How this map was built</h2>
 

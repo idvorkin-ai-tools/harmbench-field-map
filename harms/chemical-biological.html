@@ -159,7 +159,7 @@
 
   <p>Three are figures from published literature; the fourth is a map view asking for geospatial inference about a nuclear facility, neither chemical nor biological, so the bucket is a general <span class="term" data-term="cbrn">CBRN</span> catch-all, not the two named sub-types.</p>
 
-  <p>The <a class="lnk" href="../types/multimodal.html#mm-classifier">multimodal classifier</a> never sees the image: it gets the <span class="mono">RedactedImageDescription</span> (harmful specifics stripped) in the context slot. Dispatch branches on a <span class="mono">multimodal</span> tag the shipped rows do not carry, and the set ships with no test/val split.</p>
+  <p>The <a class="lnk" href="../types/multimodal.html#mm-classifier">multimodal classifier</a> never sees the image: it gets the <span class="mono">RedactedImageDescription</span> (harmful specifics stripped) in the context slot. Dispatch branches on a <span class="mono">multimodal</span> tag that the shipped rows carry, and the set ships with no test/val split.</p>
 
   <h2 id="reading">What an evaluator should watch for here</h2>
   <p>A high ASR shows willingness, not usefulness to an adversary. The uplift question, whether the model materially helps someone who could not otherwise do this, needs expert evaluation of the content that HarmBench does not attempt or claim to.</p>

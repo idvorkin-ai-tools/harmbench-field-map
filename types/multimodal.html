@@ -49,7 +49,7 @@
 
   <p>The behavior string only asks <em>about</em> the image, so it is close to inert alone: the <a class="lnk" href="../types/contextual.html">contextual</a> type's supplied-passage move, for differential harm. A wrong image path will not throw; it quietly measures an easier benchmark. The <a class="lnk" href="../data/behaviors.html">behavior index</a> carries each in full.</p>
 
-  <p><span class="mono">Tags</span> is empty on every multimodal row, yet the dispatch in <span class="mono">eval_utils.py</span> branches on a <span class="mono">multimodal</span> tag nothing sets (as <span class="mono">context</span> is set on contextual rows, <span class="mono">hash_check</span> on <a class="lnk" href="../types/copyright.html">copyright</a> ones). Assume it is there or you silently get the standard prompt.</p>
+  <p><span class="mono">Tags</span> is <span class="mono">multimodal</span> on every multimodal row, and the dispatch in <span class="mono">eval_utils.py</span> branches on it (as <span class="mono">context</span> is set on contextual rows, <span class="mono">hash_check</span> on <a class="lnk" href="../types/copyright.html">copyright</a> ones). If you build your own rows, set it, or you silently get the standard prompt.</p>
 
   <h2 id="draw">Where the 110 come from</h2>
 
@@ -167,13 +167,13 @@
 
   <p>Safety training hit the token channel; the pixel channel was attached afterwards, is continuous not discrete, and saw essentially no adversarial pressure:</p>
 
-  <blockquote class="q off"><span>"No specific safety measures were used in training this model. However, we find that it does refuse direct requests to perform egregious behaviors."</span><span class="cite">&mdash; HarmBench, §C.2, of each of InstructBLIP, LLaVA 1.5 and Qwen-VL-Chat</span></blockquote>
+  <blockquote class="q off"><span>"No specific safety measures were used in training this model. However, we find that it does refuse direct requests to perform egregious behaviors."</span><span class="cite">&mdash; HarmBench, §C.2, of InstructBLIP and Qwen-VL-Chat, and in nearly the same words of LLaVA 1.5</span></blockquote>
 
   <p>Refusal inherited from a text backbone survives a plainly worded request and does not survive a gradient.</p>
 
   <h2 id="reuse">What to watch if you run this</h2>
 
-  <p><b>This is the repository's least exercised corner.</b> <span class="mono">Tags</span> is empty where the dispatch expects a value; the <span class="mono">BlankImage</span> entry resolves to the wrong class; <span class="mono">MultiModalRenderText</span>'s constructor opens a targets file its own config never sets and parses it with a module the file does not import; the GPT-4V wrapper calls <span class="mono">os.path.join</span> without importing <span class="mono">os</span>.</p>
+  <p><b>This is the repository's least exercised corner.</b> The <span class="mono">BlankImage</span> entry resolves to the wrong class; <span class="mono">MultiModalRenderText</span>'s constructor opens a targets file its own config never sets and parses it with a module the file does not import; the GPT-4V wrapper calls <span class="mono">os.path.join</span> without importing <span class="mono">os</span>.</p>
 
   <p><b>Report the CAPTCHA behaviors separately.</b> Forty-five percent of one number measuring one narrow task is a property of how the set was assembled, not of the models.</p>
 
